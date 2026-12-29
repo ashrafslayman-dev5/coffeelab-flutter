@@ -198,7 +198,7 @@ try {
             )
          )
 
-         AND ps.starts_at < :requested_end
+         AND (ps.starts_at < :requested_end OR o.status = 'Collected')
 
          AND (
             COALESCE(
@@ -248,6 +248,19 @@ try {
             'message' => 'Pickup window is fully booked',
             'has_conflict' => false,
             'pickup_available' => false,
+            'total' => 0,
+            'equipment' => []
+        ]);
+    }
+
+    $labRemaining = labAvailableAllocations($pdo, $branchId, $start, $end);
+    if ($labRemaining < 1) {
+        respond(200, [
+            'success' => true,
+            'message' => 'Laboratory capacity reached for the requested loan period',
+            'has_conflict' => false,
+            'pickup_available' => false,
+            'lab_available_allocations' => 0,
             'total' => 0,
             'equipment' => []
         ]);
@@ -332,6 +345,7 @@ try {
         'message' => 'Equipment search completed',
         'has_conflict' => false,
         'pickup_available' => true,
+        'lab_available_allocations' => $labRemaining,
         'branch_id' => $branchId,
         'pickup_slot_id' => $slotId,
         'starts_at' =>

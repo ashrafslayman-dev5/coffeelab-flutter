@@ -282,7 +282,7 @@ try {
             )
          )
 
-         AND ps.starts_at < :requested_end
+         AND (ps.starts_at < :requested_end OR o.status = 'Collected')
 
          AND (
             COALESCE(
@@ -314,6 +314,14 @@ try {
             409,
             'You already have a conflicting pickup reservation'
         );
+    }
+
+    // Check laboratory capacity across the full loan interval.
+    // The branch row is already locked inside this transaction.
+    if (labAvailableAllocations(
+        $pdo, $branchId, $slot['starts_at'], $returnDueAt, true
+    ) < 1) {
+        fail($pdo, 409, 'Laboratory capacity reached for the requested loan period');
     }
 
     // Verify equipment availability
