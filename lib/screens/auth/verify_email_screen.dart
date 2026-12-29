@@ -113,7 +113,7 @@ class _VerifyEmailScreenState
                   const SizedBox(height: 15),
 
                   const Text(
-                    'CoffeeLab',
+                    'CampusLab',
                     style: TextStyle(
                       color: orange,
                       fontSize: 38,

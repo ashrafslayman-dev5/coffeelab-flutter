@@ -534,7 +534,7 @@ class _StaffLoansScreenState
 
             detailRow(
               Icons.location_on_outlined,
-              'Branch',
+              'Laboratory',
               branch.toString(),
             ),
 

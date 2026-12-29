@@ -854,7 +854,7 @@ class _ManageAvailabilityScreenState
                       const SizedBox(height: 24),
 
                       const Text(
-                        'Select Branch',
+                        'Select Laboratory',
 
                         style: TextStyle(
                           color: blue,
@@ -901,7 +901,7 @@ class _ManageAvailabilityScreenState
                                   child: Text(
                                     branch['name']
                                             ?.toString() ??
-                                        'Branch',
+                                        'Laboratory',
 
                                     overflow:
                                         TextOverflow.ellipsis,

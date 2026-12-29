@@ -126,7 +126,7 @@ class ReservationScreen extends StatelessWidget {
 
                         detailRow(
                           Icons.location_on_outlined,
-                          'Branch',
+                          'Laboratory',
                           branchName,
                         ),
 

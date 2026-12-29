@@ -40,7 +40,7 @@ class _AdminOverviewScreenState
         return 'Loan Statistics';
 
       default:
-        return 'Staff Directory';
+        return 'Lab Attendant Directory';
     }
   }
 
@@ -371,7 +371,7 @@ class _AdminOverviewScreenState
 
             children: [
               detailRow(
-                'Staff ID',
+                'Attendant ID',
                 person['id'],
               ),
 
@@ -443,7 +443,7 @@ class _AdminOverviewScreenState
               ),
 
               detailRow(
-                'Branch',
+                'Laboratory',
                 item['branch'] ??
                     item['branch_name'],
               ),
@@ -526,7 +526,7 @@ class _AdminOverviewScreenState
 
             children: [
               detailRow(
-                'Branch',
+                'Laboratory',
                 slot['branch'] ??
                     slot['branch_name'],
               ),
@@ -730,7 +730,7 @@ class _AdminOverviewScreenState
                 ),
 
                 statisticCard(
-                  label: 'Total Staff',
+                  label: 'Total Lab Attendants',
                   value: stats['total_staff'],
                   icon: Icons.badge_outlined,
                   color: orange,
@@ -751,7 +751,7 @@ class _AdminOverviewScreenState
                 ),
 
                 statisticCard(
-                  label: 'Total Branches',
+                  label: 'Total Laboratories',
                   value: stats['total_branches'],
                   icon: Icons.location_on_outlined,
                   color: orange,
@@ -873,7 +873,7 @@ class _AdminOverviewScreenState
                             const SizedBox(height: 8),
 
                             const Text(
-                              'CoffeeLab Administration',
+                              'CampusLab Administration',
 
                               style: TextStyle(
                                 color: Colors.white70,

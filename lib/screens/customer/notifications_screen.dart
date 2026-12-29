@@ -365,7 +365,7 @@ class _NotificationsScreenState
             const SizedBox(height: 8),
 
             Text(
-              "Branch: ${reminder['branch']}",
+              "Laboratory: ${reminder['branch']}",
             ),
 
             const SizedBox(height: 8),

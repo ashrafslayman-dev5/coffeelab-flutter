@@ -16,16 +16,16 @@ import 'screens/admin/admin_dashboard.dart';
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
 
-  runApp(const CoffeeLabApp());
+  runApp(const CampusLabApp());
 }
 
-class CoffeeLabApp extends StatelessWidget {
-  const CoffeeLabApp({super.key});
+class CampusLabApp extends StatelessWidget {
+  const CampusLabApp({super.key});
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'CoffeeLab',
+      title: 'CampusLab',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.lightTheme,
       home: const SessionGate(),
@@ -246,7 +246,7 @@ class _SessionGateState extends State<SessionGate> {
             const SizedBox(height: 20),
 
             const Text(
-              'CoffeeLab',
+              'CampusLab',
               style: TextStyle(
                 color: blue,
                 fontSize: 32,

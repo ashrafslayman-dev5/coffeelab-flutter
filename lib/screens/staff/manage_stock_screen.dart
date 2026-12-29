@@ -664,7 +664,7 @@ stock = readList(response['stock']).where((item) {
                       const SizedBox(height: 24),
 
                       const Text(
-                        'Select Branch',
+                        'Select Laboratory',
                         style: TextStyle(
                           color: blue,
                           fontSize: 18,
@@ -711,7 +711,7 @@ stock = readList(response['stock']).where((item) {
                                   child: Text(
                                     branch['name']
                                             ?.toString() ??
-                                        'Branch',
+                                        'Laboratory',
 
                                     overflow:
                                         TextOverflow.ellipsis,

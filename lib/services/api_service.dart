@@ -96,7 +96,7 @@ class ApiService {
   static Map<String, dynamic> connectionError() {
     return {
       'success': false,
-      'message': 'Unable to connect to CoffeeLab server',
+      'message': 'Unable to connect to CampusLab server',
       'status_code': 0,
     };
   }

@@ -65,7 +65,7 @@ class CustomerDashboard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final name = user['name']?.toString() ?? 'Customer';
+    final name = user['name']?.toString() ?? 'Student';
 
     return Scaffold(
       backgroundColor: background,
@@ -74,7 +74,7 @@ class CustomerDashboard extends StatelessWidget {
         backgroundColor: blue,
         foregroundColor: Colors.white,
         title: const Text(
-          'CoffeeLab',
+          'CampusLab',
           style: TextStyle(
             color: Colors.white,
             fontWeight: FontWeight.bold,
@@ -162,7 +162,7 @@ class CustomerDashboard extends StatelessWidget {
                   const SizedBox(height: 28),
 
                   const Text(
-                    'Explore CoffeeLab',
+                    'Explore CampusLab',
                     style: TextStyle(
                       color: blue,
                       fontSize: 23,
@@ -251,7 +251,7 @@ class CustomerDashboard extends StatelessWidget {
 
                   Center(
                     child: Text(
-                      'CoffeeLab Equipment Loan System',
+                      'CampusLab Equipment Loan System',
                       style: TextStyle(
                         color: Colors.grey.shade600,
                         fontSize: 12,

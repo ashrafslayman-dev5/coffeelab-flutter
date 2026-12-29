@@ -207,7 +207,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   const SizedBox(height: 10),
 
                   const Text(
-                    'CoffeeLab',
+                    'CampusLab',
                     style: TextStyle(
                       fontSize: 38,
                       color: orange,

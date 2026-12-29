@@ -172,7 +172,7 @@ debugPrint('CAPTCHA source verified');
                           ..style.height = '100%'
                           ..style.border = 'none'
                           ..style.borderRadius = '20px'
-                          ..title = 'CoffeeLab CAPTCHA'
+                          ..title = 'CampusLab CAPTCHA'
                           ..src = '$origin/captcha.php';
                       },
                     ),

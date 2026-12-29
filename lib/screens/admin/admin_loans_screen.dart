@@ -433,7 +433,7 @@ class _AdminLoansScreenState
 
           InputDecorator(
             decoration: filterDecoration(
-              'Branch',
+              'Laboratory',
               Icons.location_on_outlined,
             ),
 
@@ -455,7 +455,7 @@ class _AdminLoansScreenState
 
                       child: Text(
                         branch['name']?.toString() ??
-                            'Branch',
+                            'Laboratory',
 
                         overflow:
                             TextOverflow.ellipsis,
@@ -728,7 +728,7 @@ class _AdminLoansScreenState
 
             detailRow(
               Icons.location_on_outlined,
-              'Branch',
+              'Laboratory',
               loan['branch'] ??
                   loan['branch_name'],
             ),

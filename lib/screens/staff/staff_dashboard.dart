@@ -47,7 +47,7 @@ class StaffDashboard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final name = user['name']?.toString() ?? 'Staff';
+    final name = user['name']?.toString() ?? 'Lab Attendant';
 
     return Scaffold(
       backgroundColor: background,
@@ -57,7 +57,7 @@ class StaffDashboard extends StatelessWidget {
         foregroundColor: Colors.white,
 
         title: const Text(
-          'CoffeeLab Staff',
+          'CampusLab Lab Attendant',
           style: TextStyle(
             color: Colors.white,
             fontWeight: FontWeight.bold,
@@ -147,7 +147,7 @@ class StaffDashboard extends StatelessWidget {
                   const SizedBox(height: 28),
 
                   const Text(
-                    'Staff Management',
+                    'Laboratory Management',
                     style: TextStyle(
                       color: blue,
                       fontSize: 23,
@@ -282,7 +282,7 @@ class StaffDashboard extends StatelessWidget {
 
                   Center(
                     child: Text(
-                      'CoffeeLab Equipment Loan System',
+                      'CampusLab Equipment Loan System',
                       style: TextStyle(
                         color: Colors.grey.shade600,
                         fontSize: 12,

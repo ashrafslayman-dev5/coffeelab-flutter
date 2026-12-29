@@ -302,7 +302,7 @@ class _LoginScreenState extends State<LoginScreen> {
               child: Column(
                 children: [
 
-                  // CoffeeLab logo
+                  // CampusLab logo
 
                   const Icon(
                     Icons.local_cafe_outlined,
@@ -313,7 +313,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   const SizedBox(height: 12),
 
                   const Text(
-                    'CoffeeLab',
+                    'CampusLab',
                     style: TextStyle(
                       color: orange,
                       fontSize: 40,
@@ -383,14 +383,14 @@ class _LoginScreenState extends State<LoginScreen> {
                                 DropdownMenuItem(
                                   value: 'customer',
                                   child: Text(
-                                    'Customer / Borrower',
+                                    'Student / Borrower',
                                   ),
                                 ),
 
                                 DropdownMenuItem(
                                   value: 'staff',
                                   child: Text(
-                                    'Staff / Attendant',
+                                    'Lab Attendant',
                                   ),
                                 ),
 
@@ -585,7 +585,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   const SizedBox(height: 25),
 
                   const Text(
-                    'CoffeeLab Equipment Loan System',
+                    'CampusLab Equipment Loan System',
                     style: TextStyle(
                       color: Colors.white70,
                       fontSize: 12,

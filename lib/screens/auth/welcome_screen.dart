@@ -41,7 +41,7 @@ class WelcomeScreen extends StatelessWidget {
                           const FittedBox(
                             fit: BoxFit.scaleDown,
                             child: Text(
-                              'CoffeeLab',
+                              'CampusLab',
                               style: TextStyle(
                                 color: AppTheme.primary,
                                 fontSize: 65,

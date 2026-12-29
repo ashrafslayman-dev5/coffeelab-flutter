@@ -240,7 +240,7 @@ class _RegisterEquipmentScreenState
 
                 const SizedBox(height: 10),
 
-                Text('Branch: $branchName'),
+                Text('Laboratory: $branchName'),
 
                 const SizedBox(height: 10),
 
@@ -600,7 +600,7 @@ class _RegisterEquipmentScreenState
                             const SizedBox(height: 18),
 
                             const Text(
-                              'Assigned Branch',
+                              'Assigned Laboratory',
 
                               style: TextStyle(
                                 color: blue,
@@ -638,7 +638,7 @@ class _RegisterEquipmentScreenState
                                     child: Text(
                                       branch['name']
                                               ?.toString() ??
-                                          'Branch',
+                                          'Laboratory',
 
                                       overflow:
                                           TextOverflow.ellipsis,

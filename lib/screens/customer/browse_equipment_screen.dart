@@ -423,7 +423,7 @@ class _BrowseEquipmentScreenState
                 item['name']?.toString() ?? 'Equipment',
 
             branchName:
-                branch['name']?.toString() ?? 'Branch',
+                branch['name']?.toString() ?? 'Laboratory',
 
             pickupTime: formatServerDate(
               slot['starts_at'],
@@ -623,7 +623,7 @@ class _BrowseEquipmentScreenState
                       ),
 
                       Text(
-                        "Branch: "
+                        "Laboratory: "
                         "${selectedBranch?['name'] ?? '-'}",
                       ),
 

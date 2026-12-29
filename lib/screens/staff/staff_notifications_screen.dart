@@ -473,7 +473,7 @@ class _StaffNotificationsScreenState
 
             detailRow(
               Icons.location_on_outlined,
-              'Branch',
+              'Laboratory',
               reminder['branch'].toString(),
             ),
 
@@ -552,7 +552,7 @@ class _StaffNotificationsScreenState
         foregroundColor: Colors.white,
 
         title: const Text(
-          'Staff Notifications',
+          'Lab Attendant Notifications',
 
           style: TextStyle(
             color: Colors.white,
@@ -622,7 +622,7 @@ class _StaffNotificationsScreenState
                             SizedBox(height: 15),
 
                             Text(
-                              'Staff Notifications',
+                              'Lab Attendant Notifications',
 
                               style: TextStyle(
                                 color: Colors.white,

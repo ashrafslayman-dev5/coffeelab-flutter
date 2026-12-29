@@ -16,9 +16,9 @@ class ProfileScreen extends StatelessWidget {
   String get accountType {
     switch (user['role']) {
       case 'customer':
-        return 'Customer / Borrower';
+        return 'Student / Borrower';
       case 'staff':
-        return 'Staff / Attendant';
+        return 'Lab Attendant';
       case 'admin':
         return 'Administrator';
       default:
@@ -196,7 +196,7 @@ class ProfileScreen extends StatelessWidget {
 
                   const Center(
                     child: Text(
-                      'CoffeeLab Equipment Loan System',
+                      'CampusLab Equipment Loan System',
                       style: TextStyle(
                         color: Colors.grey,
                         fontSize: 12,

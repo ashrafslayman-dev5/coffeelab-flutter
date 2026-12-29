@@ -55,7 +55,7 @@ class AdminDashboard extends StatelessWidget {
         foregroundColor: Colors.white,
 
         title: const Text(
-          'CoffeeLab Admin',
+          'CampusLab Admin',
           style: TextStyle(
             color: Colors.white,
             fontWeight: FontWeight.bold,
@@ -182,7 +182,7 @@ class AdminDashboard extends StatelessWidget {
                         children: [
                           dashboardCard(
                             icon: Icons.people_outline,
-                            title: 'Staff Directory',
+                            title: 'Lab Attendant Directory',
                             description:
                                 'View staff members',
 
@@ -289,7 +289,7 @@ dashboardCard(
 
                   Center(
                     child: Text(
-                      'CoffeeLab Equipment Loan System',
+                      'CampusLab Equipment Loan System',
 
                       style: TextStyle(
                         color: Colors.grey.shade600,
