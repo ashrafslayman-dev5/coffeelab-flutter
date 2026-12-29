@@ -466,7 +466,7 @@ class _StaffNotificationsScreenState
             ),
 
             detailRow(
-              Icons.coffee_maker_outlined,
+              Icons.science_outlined,
               'Equipment',
               reminder['equipment'].toString(),
             ),

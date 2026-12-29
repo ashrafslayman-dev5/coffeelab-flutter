@@ -139,7 +139,7 @@ class CustomerDashboard extends StatelessWidget {
                         const SizedBox(height: 8),
 
                         const Text(
-                          'Find and reserve coffee equipment.',
+                          'Find and reserve laboratory equipment.',
                           style: TextStyle(
                             color: Colors.white70,
                             fontSize: 15,
@@ -149,7 +149,7 @@ class CustomerDashboard extends StatelessWidget {
                         const SizedBox(height: 15),
 
                         const Text(
-                          'CUSTOMER / BORROWER',
+                          'STUDENT / BORROWER',
                           style: TextStyle(
                             color: Color(0xFFFFC078),
                             fontWeight: FontWeight.bold,

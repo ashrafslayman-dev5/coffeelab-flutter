@@ -473,7 +473,7 @@ class _MyLoansScreenState extends State<MyLoansScreen> {
                       ),
 
                       child: const Icon(
-                        Icons.coffee_maker_outlined,
+                        Icons.science_outlined,
                         color: orange,
                         size: 30,
                       ),

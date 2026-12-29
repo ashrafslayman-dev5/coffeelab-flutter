@@ -267,7 +267,7 @@ class _BrowseEquipmentScreenState
         slotId == null ||
         returnDate == null) {
       showMessage(
-        'Select branch, pickup time and return time.',
+        'Select laboratory, pickup time and return time.',
       );
       return;
     }
@@ -585,7 +585,7 @@ class _BrowseEquipmentScreenState
                   ),
 
                   child: const Icon(
-                    Icons.coffee_maker_outlined,
+                    Icons.science_outlined,
                     color: orange,
                     size: 32,
                   ),
@@ -765,7 +765,7 @@ class _BrowseEquipmentScreenState
                     isExpanded: true,
 
                     decoration: decoration(
-                      'Select branch',
+                      'Select laboratory',
                       Icons.location_on_outlined,
                     ),
 

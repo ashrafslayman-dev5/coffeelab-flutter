@@ -155,7 +155,7 @@ class _NotificationsScreenState
           order['return_due_at'],
         );
 
-        // Ignore regular coffee orders.
+        // Ignore non-equipment orders.
 
         if (returnDate == null) continue;
 

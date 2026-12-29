@@ -31,7 +31,7 @@ class WelcomeScreen extends StatelessWidget {
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           const Icon(
-                            Icons.coffee_outlined,
+                            Icons.science_outlined,
                             color: AppTheme.primary,
                             size: 65,
                           ),
@@ -54,7 +54,7 @@ class WelcomeScreen extends StatelessWidget {
                           const SizedBox(height: 22),
 
                           const Text(
-                            'Your coffee equipment,\n'
+                            'Your laboratory equipment,\n'
                             'ready to reserve.',
                             textAlign: TextAlign.center,
                             style: TextStyle(

@@ -134,7 +134,7 @@ class StaffDashboard extends StatelessWidget {
                         const SizedBox(height: 15),
 
                         const Text(
-                          'STAFF / ATTENDANT',
+                          'LAB ATTENDANT',
                           style: TextStyle(
                             color: Color(0xFFFFC078),
                             fontWeight: FontWeight.bold,

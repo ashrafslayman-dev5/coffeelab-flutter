@@ -117,7 +117,7 @@ class ReservationScreen extends StatelessWidget {
                     child: Column(
                       children: [
                         detailRow(
-                          Icons.coffee_maker_outlined,
+                          Icons.science_outlined,
                           'Equipment',
                           equipmentName,
                         ),

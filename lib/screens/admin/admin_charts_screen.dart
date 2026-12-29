@@ -221,7 +221,7 @@ class _AdminChartsScreenState
             child: Icon(
               isBorrowers
                   ? Icons.emoji_events_outlined
-                  : Icons.coffee_maker_outlined,
+                  : Icons.science_outlined,
 
               color: orange,
               size: 45,

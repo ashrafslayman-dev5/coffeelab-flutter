@@ -422,7 +422,7 @@ class _AdminOverviewScreenState
 
         ...inventory.map((item) {
           return informationCard(
-            icon: Icons.coffee_maker_outlined,
+            icon: Icons.science_outlined,
 
             title: display(item['name']),
 
@@ -739,7 +739,7 @@ class _AdminOverviewScreenState
                 statisticCard(
                   label: 'Equipment Types',
                   value: stats['total_equipment'],
-                  icon: Icons.coffee_maker_outlined,
+                  icon: Icons.science_outlined,
                   color: blue,
                 ),
 

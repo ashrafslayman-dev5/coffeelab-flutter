@@ -513,9 +513,9 @@ class _RegisterEquipmentScreenState
 
                               label: 'Equipment Name',
 
-                              hint: 'Example: Coffee Grinder',
+                              hint: 'Example: Oscilloscope',
 
-                              icon: Icons.coffee_maker_outlined,
+                              icon: Icons.science_outlined,
 
                               maxLength: 50,
 

@@ -782,7 +782,7 @@ class _AdminLoansScreenState
                 contentPadding: EdgeInsets.zero,
 
                 leading: const Icon(
-                  Icons.coffee_maker_outlined,
+                  Icons.science_outlined,
                   color: orange,
                   size: 30,
                 ),
