@@ -42,7 +42,7 @@ function sendVerificationEmail($email, $name, $code) {
                     border-radius:12px;'>
 
             <h1 style='text-align:center;'>
-                CoffeeLab
+                CampusLab
             </h1>
 
             <h2>Verify your email</h2>
@@ -68,7 +68,7 @@ function sendVerificationEmail($email, $name, $code) {
             <p>If you did not request this code,
                please ignore this email.</p>
 
-            <p>Thank you,<br>CoffeeLab Team</p>
+            <p>Thank you,<br>CampusLab Team</p>
 
         </div>
 
@@ -86,7 +86,7 @@ function sendVerificationEmail($email, $name, $code) {
                 'name' => $name
             ]
         ],
-        'subject' => 'CoffeeLab Email Verification',
+        'subject' => 'CampusLab Email Verification',
         'htmlContent' => $html
     ];
 

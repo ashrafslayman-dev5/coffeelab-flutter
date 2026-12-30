@@ -26,8 +26,10 @@ CREATE TABLE `branches` (
   `location` varchar(150) NOT NULL,
   `is_active` tinyint(1) NOT NULL DEFAULT '1',
   `created_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
+  `max_active_loans` int unsigned NOT NULL DEFAULT '100',
   PRIMARY KEY (`id`),
-  UNIQUE KEY `name` (`name`)
+  UNIQUE KEY `name` (`name`),
+  CONSTRAINT `chk_branches_max_active_loans` CHECK ((`max_active_loans` > 0))
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 
@@ -185,4 +187,4 @@ CREATE TABLE `users` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 
--- 2026-12-28 22:10:14
+-- 2026-12-30 01:21:38

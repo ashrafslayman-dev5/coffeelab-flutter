@@ -42,7 +42,7 @@ function sendReminderEmail(
     $senderEmail = getenv('BREVO_SENDER_EMAIL');
 
     $senderName = getenv('BREVO_SENDER_NAME')
-        ?: 'CoffeeLab';
+        ?: 'CampusLab';
 
     if (!$apiKey || !$senderEmail) {
         return false;
@@ -336,7 +336,7 @@ try {
                 ? 'Pickup'
                 : 'Equipment Return';
 
-            $subject = "CoffeeLab $type Reminder";
+            $subject = "CampusLab $type Reminder";
 
             $message =
                 "Hello " . $recipient['name'] . ",\n\n" .
@@ -346,7 +346,7 @@ try {
                 "Scheduled time: " . $localTime .
                 " (Beirut time)\n\n" .
                 "Your scheduled event is within one hour.\n\n" .
-                "Thank you,\nCoffeeLab";
+                "Thank you,\nCampusLab";
 
             // Send email through Brevo
 

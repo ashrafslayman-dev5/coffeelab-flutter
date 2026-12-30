@@ -47,9 +47,7 @@ class CustomerDashboard extends StatelessWidget {
     Navigator.push(
       context,
       MaterialPageRoute(
-        builder: (_) => ProfileScreen(
-          user: user,
-        ),
+        builder: (_) => ProfileScreen(user: user),
       ),
     );
   }
@@ -67,19 +65,71 @@ class CustomerDashboard extends StatelessWidget {
   Widget build(BuildContext context) {
     final name = user['name']?.toString() ?? 'Student';
 
+    final cards = <Widget>[
+      dashboardCard(
+        icon: Icons.search,
+        title: 'Browse Equipment',
+        description: 'Search available equipment',
+        onTap: () => openEquipment(context),
+      ),
+
+      dashboardCard(
+        icon: Icons.calendar_month,
+        title: 'New Reservation',
+        description: 'Choose pickup and return dates',
+        onTap: () => openEquipment(context),
+      ),
+
+      dashboardCard(
+        icon: Icons.inventory_2_outlined,
+        title: 'My Loans',
+        description: 'View your current reservations',
+        onTap: () => openLoans(context),
+      ),
+
+      dashboardCard(
+        icon: Icons.history,
+        title: 'Loan History',
+        description: 'View completed and returned loans',
+        onTap: () => openLoans(
+          context,
+          historyOnly: true,
+        ),
+      ),
+
+      dashboardCard(
+        icon: Icons.notifications_outlined,
+        title: 'Notifications',
+        description: 'Pickup and return reminders',
+        onTap: () => openNotifications(context),
+      ),
+
+      dashboardCard(
+        icon: Icons.person_outline,
+        title: 'My Profile',
+        description: 'View your account details',
+        onTap: () => openProfile(context),
+      ),
+    ];
+
     return Scaffold(
       backgroundColor: background,
 
       appBar: AppBar(
         backgroundColor: blue,
         foregroundColor: Colors.white,
+
         title: const Text(
           'CampusLab',
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
           style: TextStyle(
             color: Colors.white,
             fontWeight: FontWeight.bold,
+            fontSize: 20,
           ),
         ),
+
         actions: [
           IconButton(
             onPressed: onLogout,
@@ -91,7 +141,12 @@ class CustomerDashboard extends StatelessWidget {
 
       body: SafeArea(
         child: SingleChildScrollView(
-          padding: const EdgeInsets.all(20),
+          padding: const EdgeInsets.fromLTRB(
+            16,
+            20,
+            16,
+            28,
+          ),
 
           child: Center(
             child: ConstrainedBox(
@@ -100,38 +155,35 @@ class CustomerDashboard extends StatelessWidget {
               ),
 
               child: Column(
-                crossAxisAlignment:
-                    CrossAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.start,
 
                 children: [
                   Container(
                     width: double.infinity,
-                    padding: const EdgeInsets.all(24),
+                    padding: const EdgeInsets.all(22),
 
                     decoration: BoxDecoration(
                       color: blue,
-                      borderRadius:
-                          BorderRadius.circular(24),
+                      borderRadius: BorderRadius.circular(24),
                     ),
 
                     child: Column(
-                      crossAxisAlignment:
-                          CrossAxisAlignment.start,
+                      crossAxisAlignment: CrossAxisAlignment.start,
 
                       children: [
                         const Icon(
-                          Icons.local_cafe_outlined,
+                          Icons.science_outlined,
                           color: Colors.white,
-                          size: 45,
+                          size: 42,
                         ),
 
-                        const SizedBox(height: 15),
+                        const SizedBox(height: 14),
 
                         Text(
                           'Welcome, $name!',
                           style: const TextStyle(
                             color: Colors.white,
-                            fontSize: 26,
+                            fontSize: 24,
                             fontWeight: FontWeight.bold,
                           ),
                         ),
@@ -143,6 +195,7 @@ class CustomerDashboard extends StatelessWidget {
                           style: TextStyle(
                             color: Colors.white70,
                             fontSize: 15,
+                            height: 1.4,
                           ),
                         ),
 
@@ -153,13 +206,14 @@ class CustomerDashboard extends StatelessWidget {
                           style: TextStyle(
                             color: Color(0xFFFFC078),
                             fontWeight: FontWeight.bold,
+                            fontSize: 13,
                           ),
                         ),
                       ],
                     ),
                   ),
 
-                  const SizedBox(height: 28),
+                  const SizedBox(height: 26),
 
                   const Text(
                     'Explore CampusLab',
@@ -170,94 +224,91 @@ class CustomerDashboard extends StatelessWidget {
                     ),
                   ),
 
-                  const SizedBox(height: 18),
+                  const SizedBox(height: 16),
 
                   LayoutBuilder(
                     builder: (context, constraints) {
-                      return GridView.count(
-                        crossAxisCount:
-                            constraints.maxWidth >= 650
-                                ? 3
-                                : constraints.maxWidth >= 300
-                                    ? 2
-                                    : 1,
+                      final textScale =
+                          MediaQuery.textScalerOf(context)
+                                  .scale(15) /
+                              15;
 
-                        crossAxisSpacing: 14,
-                        mainAxisSpacing: 14,
-                        mainAxisExtent: 175,
-                        shrinkWrap: true,
+                      final minCardWidth = 145.0 *
+                          (textScale > 1.0 ? textScale : 1.0);
 
-                        physics:
-                            const NeverScrollableScrollPhysics(),
+                      const spacing = 14.0;
 
+                      final int columns;
+
+                      if (constraints.maxWidth >= 650 &&
+                          constraints.maxWidth >=
+                              minCardWidth * 3 + spacing * 2) {
+                        columns = 3;
+                      } else if (constraints.maxWidth >=
+                          minCardWidth * 2 + spacing) {
+                        columns = 2;
+                      } else {
+                        columns = 1;
+                      }
+
+                      return Column(
                         children: [
-                          dashboardCard(
-                            icon: Icons.search,
-                            title: 'Browse Equipment',
-                            description:
-                                'Search available equipment',
-                            onTap: () => openEquipment(context),
-                          ),
+                          for (
+                            int start = 0;
+                            start < cards.length;
+                            start += columns
+                          ) ...[
+                            if (start > 0)
+                              const SizedBox(height: spacing),
 
-                          dashboardCard(
-                            icon: Icons.calendar_month,
-                            title: 'New Reservation',
-                            description:
-                                'Choose pickup and return dates',
-                            onTap: () => openEquipment(context),
-                          ),
+                            IntrinsicHeight(
+                              child: Row(
+                                crossAxisAlignment:
+                                    CrossAxisAlignment.stretch,
 
-                          dashboardCard(
-                            icon: Icons.inventory_2_outlined,
-                            title: 'My Loans',
-                            description:
-                                'View your current reservations',
-                            onTap: () => openLoans(context),
-                          ),
+                                children: [
+                                  for (
+                                    int index = 0;
+                                    index < columns;
+                                    index++
+                                  ) ...[
+                                    if (index > 0)
+                                      const SizedBox(
+                                        width: spacing,
+                                      ),
 
-                          dashboardCard(
-                            icon: Icons.history,
-                            title: 'Loan History',
-                            description:
-                                'View completed and returned loans',
-                            onTap: () => openLoans(
-                              context,
-                              historyOnly: true,
+                                    Expanded(
+                                      child: start + index <
+                                              cards.length
+                                          ? cards[start + index]
+                                          : const SizedBox.shrink(),
+                                    ),
+                                  ],
+                                ],
+                              ),
                             ),
-                          ),
-
-                          dashboardCard(
-                            icon: Icons.notifications_outlined,
-                            title: 'Notifications',
-                            description:
-                                'Pickup and return reminders',
-                            onTap: () =>
-                                openNotifications(context),
-                          ),
-
-                          dashboardCard(
-                            icon: Icons.person_outline,
-                            title: 'My Profile',
-                            description:
-                                'View your account details',
-                            onTap: () => openProfile(context),
-                          ),
+                          ],
                         ],
                       );
                     },
                   ),
 
-                  const SizedBox(height: 24),
+                  const SizedBox(height: 30),
 
                   Center(
                     child: Text(
                       'CampusLab Equipment Loan System',
+                      textAlign: TextAlign.center,
+
                       style: TextStyle(
                         color: Colors.grey.shade600,
                         fontSize: 12,
+                        height: 1.4,
                       ),
                     ),
                   ),
+
+                  const SizedBox(height: 12),
                 ],
               ),
             ),
@@ -274,6 +325,10 @@ class CustomerDashboard extends StatelessWidget {
     required VoidCallback onTap,
   }) {
     return Container(
+      constraints: const BoxConstraints(
+        minHeight: 160,
+      ),
+
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(22),
@@ -294,17 +349,21 @@ class CustomerDashboard extends StatelessWidget {
       child: Material(
         color: Colors.transparent,
         borderRadius: BorderRadius.circular(22),
+        clipBehavior: Clip.antiAlias,
 
         child: InkWell(
           onTap: onTap,
           borderRadius: BorderRadius.circular(22),
 
           child: Padding(
-            padding: const EdgeInsets.all(12),
+            padding: const EdgeInsets.symmetric(
+              horizontal: 12,
+              vertical: 18,
+            ),
 
             child: Column(
-              mainAxisAlignment:
-                  MainAxisAlignment.center,
+              mainAxisSize: MainAxisSize.min,
+              mainAxisAlignment: MainAxisAlignment.center,
 
               children: [
                 Container(
@@ -318,30 +377,34 @@ class CustomerDashboard extends StatelessWidget {
                   child: Icon(
                     icon,
                     color: orange,
-                    size: 30,
+                    size: 28,
                   ),
                 ),
 
-                const SizedBox(height: 10),
+                const SizedBox(height: 12),
 
                 Text(
                   title,
                   textAlign: TextAlign.center,
+
                   style: const TextStyle(
                     color: blue,
                     fontSize: 15,
                     fontWeight: FontWeight.bold,
+                    height: 1.3,
                   ),
                 ),
 
-                const SizedBox(height: 6),
+                const SizedBox(height: 8),
 
                 Text(
                   description,
                   textAlign: TextAlign.center,
+
                   style: TextStyle(
                     color: Colors.grey.shade600,
                     fontSize: 12,
+                    height: 1.4,
                   ),
                 ),
               ],

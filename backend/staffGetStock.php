@@ -120,11 +120,12 @@ try {
             menu.price,
             menu.image,
             menu.category,
+            menu.is_returnable,
             COALESCE(branch_stock.quantity, 0)
                 AS quantity,
             branch_stock.updated_at
          FROM menu
-         LEFT JOIN branch_stock
+         INNER JOIN branch_stock
          ON branch_stock.menu_id = menu.id
          AND branch_stock.branch_id = :branch_id
          ORDER BY menu.id ASC"

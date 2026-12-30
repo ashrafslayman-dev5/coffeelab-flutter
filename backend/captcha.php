@@ -21,7 +21,7 @@ if (!$siteKey) {
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
 
-    <title>CoffeeLab CAPTCHA</title>
+    <title>CampusLab CAPTCHA</title>
 
     <script
         src="https://challenges.cloudflare.com/turnstile/v0/api.js"
@@ -82,7 +82,7 @@ if (!$siteKey) {
 
 <body>
 
-    <h2>CoffeeLab</h2>
+    <h2>CampusLab</h2>
 
     <p>Please verify that you are human.</p>
 

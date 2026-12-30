@@ -4,6 +4,7 @@ import 'admin_loans_screen.dart';
 import 'admin_overview_screen.dart';
 import '../customer/profile_screen.dart';
 import 'admin_charts_screen.dart';
+
 class AdminDashboard extends StatelessWidget {
   final Map<String, dynamic> user;
   final VoidCallback onLogout;
@@ -18,16 +19,11 @@ class AdminDashboard extends StatelessWidget {
   static const Color orange = Color(0xFFE36727);
   static const Color background = Color(0xFFFFF8EF);
 
-  void openOverview(
-    BuildContext context,
-    String mode,
-  ) {
+  void openOverview(BuildContext context, String mode) {
     Navigator.push(
       context,
       MaterialPageRoute(
-        builder: (_) => AdminOverviewScreen(
-          mode: mode,
-        ),
+        builder: (_) => AdminOverviewScreen(mode: mode),
       ),
     );
   }
@@ -36,9 +32,7 @@ class AdminDashboard extends StatelessWidget {
     Navigator.push(
       context,
       MaterialPageRoute(
-        builder: (_) => ProfileScreen(
-          user: user,
-        ),
+        builder: (_) => ProfileScreen(user: user),
       ),
     );
   }
@@ -46,6 +40,89 @@ class AdminDashboard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final name = user['name']?.toString() ?? 'Admin';
+
+    final cards = <Widget>[
+      dashboardCard(
+        icon: Icons.people_outline,
+        title: 'Lab Attendant Directory',
+        description: 'View staff members',
+        onTap: () => openOverview(context, 'staff'),
+      ),
+
+      dashboardCard(
+        icon: Icons.inventory_2_outlined,
+        title: 'Inventory Overview',
+        description: 'View equipment stock',
+        onTap: () => openOverview(context, 'inventory'),
+      ),
+
+      dashboardCard(
+        icon: Icons.calendar_month,
+        title: 'Availability',
+        description: 'View pickup windows',
+        onTap: () => openOverview(context, 'availability'),
+      ),
+
+      dashboardCard(
+        icon: Icons.assignment_outlined,
+        title: 'All Loans',
+        description: 'View and filter reservations',
+        onTap: () {
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (_) => const AdminLoansScreen(),
+            ),
+          );
+        },
+      ),
+
+      dashboardCard(
+        icon: Icons.bar_chart,
+        title: 'Loan Statistics',
+        description: 'View loan statistics',
+        onTap: () => openOverview(context, 'statistics'),
+      ),
+
+      dashboardCard(
+        icon: Icons.emoji_events_outlined,
+        title: 'Top Borrowers',
+        description: 'View most active borrowers',
+        onTap: () {
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (_) => const AdminChartsScreen(
+                mode: 'borrowers',
+              ),
+            ),
+          );
+        },
+      ),
+
+      dashboardCard(
+        icon: Icons.trending_up,
+        title: 'Popular Equipment',
+        description: 'View most borrowed equipment',
+        onTap: () {
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (_) => const AdminChartsScreen(
+                mode: 'equipment',
+              ),
+            ),
+          );
+        },
+      ),
+
+      dashboardCard(
+        icon: Icons.person_outline,
+        title: 'My Profile',
+        description: 'View admin account details',
+        onTap: () => openProfile(context),
+      ),
+    ];
 
     return Scaffold(
       backgroundColor: background,
@@ -56,9 +133,12 @@ class AdminDashboard extends StatelessWidget {
 
         title: const Text(
           'CampusLab Admin',
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
           style: TextStyle(
             color: Colors.white,
             fontWeight: FontWeight.bold,
+            fontSize: 20,
           ),
         ),
 
@@ -73,7 +153,12 @@ class AdminDashboard extends StatelessWidget {
 
       body: SafeArea(
         child: SingleChildScrollView(
-          padding: const EdgeInsets.all(20),
+          padding: const EdgeInsets.fromLTRB(
+            16,
+            20,
+            16,
+            28,
+          ),
 
           child: Center(
             child: ConstrainedBox(
@@ -82,40 +167,35 @@ class AdminDashboard extends StatelessWidget {
               ),
 
               child: Column(
-                crossAxisAlignment:
-                    CrossAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.start,
 
                 children: [
                   Container(
                     width: double.infinity,
-                    padding: const EdgeInsets.all(24),
+                    padding: const EdgeInsets.all(22),
 
                     decoration: BoxDecoration(
                       color: blue,
-
-                      borderRadius:
-                          BorderRadius.circular(24),
+                      borderRadius: BorderRadius.circular(24),
                     ),
 
                     child: Column(
-                      crossAxisAlignment:
-                          CrossAxisAlignment.start,
+                      crossAxisAlignment: CrossAxisAlignment.start,
 
                       children: [
                         const Icon(
                           Icons.admin_panel_settings_outlined,
                           color: Colors.white,
-                          size: 45,
+                          size: 42,
                         ),
 
-                        const SizedBox(height: 15),
+                        const SizedBox(height: 14),
 
                         Text(
                           'Welcome, $name!',
-
                           style: const TextStyle(
                             color: Colors.white,
-                            fontSize: 26,
+                            fontSize: 24,
                             fontWeight: FontWeight.bold,
                           ),
                         ),
@@ -125,10 +205,10 @@ class AdminDashboard extends StatelessWidget {
                         const Text(
                           'Monitor staff, equipment, loans '
                           'and system statistics.',
-
                           style: TextStyle(
                             color: Colors.white70,
                             fontSize: 15,
+                            height: 1.4,
                           ),
                         ),
 
@@ -136,21 +216,20 @@ class AdminDashboard extends StatelessWidget {
 
                         const Text(
                           'ADMINISTRATOR',
-
                           style: TextStyle(
                             color: Color(0xFFFFC078),
                             fontWeight: FontWeight.bold,
+                            fontSize: 13,
                           ),
                         ),
                       ],
                     ),
                   ),
 
-                  const SizedBox(height: 28),
+                  const SizedBox(height: 26),
 
                   const Text(
                     'Administration',
-
                     style: TextStyle(
                       color: blue,
                       fontSize: 23,
@@ -158,145 +237,91 @@ class AdminDashboard extends StatelessWidget {
                     ),
                   ),
 
-                  const SizedBox(height: 18),
+                  const SizedBox(height: 16),
 
                   LayoutBuilder(
                     builder: (context, constraints) {
-                      return GridView.count(
-                        crossAxisCount:
-                            constraints.maxWidth >= 650
-                                ? 3
-                                : constraints.maxWidth >= 300
-                                    ? 2
-                                    : 1,
+                      final textScale =
+                          MediaQuery.textScalerOf(context)
+                                  .scale(15) /
+                              15;
 
-                        crossAxisSpacing: 14,
-                        mainAxisSpacing: 14,
-                        mainAxisExtent: 175,
+                      final minCardWidth = 145.0 *
+                          (textScale > 1.0 ? textScale : 1.0);
 
-                        shrinkWrap: true,
+                      const spacing = 14.0;
 
-                        physics:
-                            const NeverScrollableScrollPhysics(),
+                      final int columns;
 
+                      if (constraints.maxWidth >= 650 &&
+                          constraints.maxWidth >=
+                              minCardWidth * 3 + spacing * 2) {
+                        columns = 3;
+                      } else if (constraints.maxWidth >=
+                          minCardWidth * 2 + spacing) {
+                        columns = 2;
+                      } else {
+                        columns = 1;
+                      }
+
+                      return Column(
                         children: [
-                          dashboardCard(
-                            icon: Icons.people_outline,
-                            title: 'Lab Attendant Directory',
-                            description:
-                                'View staff members',
+                          for (
+                            int start = 0;
+                            start < cards.length;
+                            start += columns
+                          ) ...[
+                            if (start > 0)
+                              const SizedBox(height: spacing),
 
-                            onTap: () => openOverview(
-                              context,
-                              'staff',
+                            IntrinsicHeight(
+                              child: Row(
+                                crossAxisAlignment:
+                                    CrossAxisAlignment.stretch,
+
+                                children: [
+                                  for (
+                                    int index = 0;
+                                    index < columns;
+                                    index++
+                                  ) ...[
+                                    if (index > 0)
+                                      const SizedBox(
+                                        width: spacing,
+                                      ),
+
+                                    Expanded(
+                                      child: start + index <
+                                              cards.length
+                                          ? cards[start + index]
+                                          : const SizedBox.shrink(),
+                                    ),
+                                  ],
+                                ],
+                              ),
                             ),
-                          ),
-
-                          dashboardCard(
-                            icon: Icons.inventory_2_outlined,
-                            title: 'Inventory Overview',
-                            description:
-                                'View equipment stock',
-
-                            onTap: () => openOverview(
-                              context,
-                              'inventory',
-                            ),
-                          ),
-
-                          dashboardCard(
-                            icon: Icons.calendar_month,
-                            title: 'Availability',
-                            description:
-                                'View pickup windows',
-
-                            onTap: () => openOverview(
-                              context,
-                              'availability',
-                            ),
-                          ),
-
-                         dashboardCard(
-  icon: Icons.assignment_outlined,
-  title: 'All Loans',
-  description: 'View and filter reservations',
-  onTap: () {
-    Navigator.push(
-      context,
-      MaterialPageRoute(
-        builder: (_) => const AdminLoansScreen(),
-      ),
-    );
-  },
-),
-
-                          dashboardCard(
-                            icon: Icons.bar_chart,
-                            title: 'Loan Statistics',
-                            description:
-                                'View loan statistics',
-
-                            onTap: () => openOverview(
-                              context,
-                              'statistics',
-                            ),
-                          ),
-
-                         dashboardCard(
-  icon: Icons.emoji_events_outlined,
-  title: 'Top Borrowers',
-  description: 'View most active borrowers',
-  onTap: () {
-    Navigator.push(
-      context,
-      MaterialPageRoute(
-        builder: (_) => const AdminChartsScreen(
-          mode: 'borrowers',
-        ),
-      ),
-    );
-  },
-),
-dashboardCard(
-  icon: Icons.trending_up,
-  title: 'Popular Equipment',
-  description: 'View most borrowed equipment',
-  onTap: () {
-    Navigator.push(
-      context,
-      MaterialPageRoute(
-        builder: (_) => const AdminChartsScreen(
-          mode: 'equipment',
-        ),
-      ),
-    );
-  },
-),
-                          dashboardCard(
-                            icon: Icons.person_outline,
-                            title: 'My Profile',
-                            description:
-                                'View admin account details',
-
-                            onTap: () => openProfile(context),
-                          ),
+                          ],
                         ],
                       );
                     },
                   ),
 
-                  const SizedBox(height: 24),
+                  const SizedBox(height: 30),
 
                   Center(
                     child: Text(
                       'CampusLab Equipment Loan System',
+                      textAlign: TextAlign.center,
 
                       style: TextStyle(
                         color: Colors.grey.shade600,
                         fontSize: 12,
+                        height: 1.4,
                       ),
                     ),
                   ),
+
+                  const SizedBox(height: 12),
                 ],
               ),
             ),
@@ -310,12 +335,15 @@ dashboardCard(
     required IconData icon,
     required String title,
     required String description,
-    VoidCallback? onTap,
+    required VoidCallback onTap,
   }) {
     return Container(
+      constraints: const BoxConstraints(
+        minHeight: 160,
+      ),
+
       decoration: BoxDecoration(
         color: Colors.white,
-
         borderRadius: BorderRadius.circular(22),
 
         border: Border.all(
@@ -333,20 +361,22 @@ dashboardCard(
 
       child: Material(
         color: Colors.transparent,
-
         borderRadius: BorderRadius.circular(22),
+        clipBehavior: Clip.antiAlias,
 
         child: InkWell(
           onTap: onTap,
-
           borderRadius: BorderRadius.circular(22),
 
           child: Padding(
-            padding: const EdgeInsets.all(12),
+            padding: const EdgeInsets.symmetric(
+              horizontal: 12,
+              vertical: 18,
+            ),
 
             child: Column(
-              mainAxisAlignment:
-                  MainAxisAlignment.center,
+              mainAxisSize: MainAxisSize.min,
+              mainAxisAlignment: MainAxisAlignment.center,
 
               children: [
                 Container(
@@ -360,11 +390,11 @@ dashboardCard(
                   child: Icon(
                     icon,
                     color: orange,
-                    size: 30,
+                    size: 28,
                   ),
                 ),
 
-                const SizedBox(height: 10),
+                const SizedBox(height: 12),
 
                 Text(
                   title,
@@ -374,10 +404,11 @@ dashboardCard(
                     color: blue,
                     fontSize: 15,
                     fontWeight: FontWeight.bold,
+                    height: 1.3,
                   ),
                 ),
 
-                const SizedBox(height: 6),
+                const SizedBox(height: 8),
 
                 Text(
                   description,
@@ -386,6 +417,7 @@ dashboardCard(
                   style: TextStyle(
                     color: Colors.grey.shade600,
                     fontSize: 12,
+                    height: 1.4,
                   ),
                 ),
               ],

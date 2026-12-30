@@ -6,6 +6,7 @@ import '../customer/profile_screen.dart';
 import 'manage_availability_screen.dart';
 import 'register_equipment_screen.dart';
 import 'staff_notifications_screen.dart';
+
 class StaffDashboard extends StatelessWidget {
   final Map<String, dynamic> user;
   final VoidCallback onLogout;
@@ -20,16 +21,11 @@ class StaffDashboard extends StatelessWidget {
   static const Color orange = Color(0xFFE36727);
   static const Color background = Color(0xFFFFF8EF);
 
-  void openLoans(
-    BuildContext context,
-    String mode,
-  ) {
+  void openLoans(BuildContext context, String mode) {
     Navigator.push(
       context,
       MaterialPageRoute(
-        builder: (_) => StaffLoansScreen(
-          mode: mode,
-        ),
+        builder: (_) => StaffLoansScreen(mode: mode),
       ),
     );
   }
@@ -38,9 +34,7 @@ class StaffDashboard extends StatelessWidget {
     Navigator.push(
       context,
       MaterialPageRoute(
-        builder: (_) => ProfileScreen(
-          user: user,
-        ),
+        builder: (_) => ProfileScreen(user: user),
       ),
     );
   }
@@ -48,6 +42,92 @@ class StaffDashboard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final name = user['name']?.toString() ?? 'Lab Attendant';
+
+    final cards = <Widget>[
+      dashboardCard(
+        icon: Icons.add_box_outlined,
+        title: 'Register Equipment',
+        description: 'Add new equipment',
+        onTap: () {
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (_) => const RegisterEquipmentScreen(),
+            ),
+          );
+        },
+      ),
+
+      dashboardCard(
+        icon: Icons.inventory_2_outlined,
+        title: 'Manage Stock',
+        description: 'Update equipment quantities',
+        onTap: () {
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (_) => const ManageStockScreen(),
+            ),
+          );
+        },
+      ),
+
+      dashboardCard(
+        icon: Icons.calendar_month,
+        title: 'Availability',
+        description: 'Manage time windows',
+        onTap: () {
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (_) => const ManageAvailabilityScreen(),
+            ),
+          );
+        },
+      ),
+
+      dashboardCard(
+        icon: Icons.event_note_outlined,
+        title: 'Scheduled Loans',
+        description: 'Manage upcoming reservations',
+        onTap: () => openLoans(context, 'scheduled'),
+      ),
+
+      dashboardCard(
+        icon: Icons.assignment_outlined,
+        title: 'Active Loans',
+        description: 'View collected equipment',
+        onTap: () => openLoans(context, 'active'),
+      ),
+
+      dashboardCard(
+        icon: Icons.assignment_return_outlined,
+        title: 'Manage Returns',
+        description: 'Process equipment returns',
+        onTap: () => openLoans(context, 'returns'),
+      ),
+
+      dashboardCard(
+        icon: Icons.notifications_outlined,
+        title: 'Notifications',
+        description: 'Pickup and return reminders',
+        onTap: () {
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (_) => const StaffNotificationsScreen(),
+            ),
+          );
+        },
+      ),
+
+      dashboardCard(
+        icon: Icons.person_outline,
+        title: 'My Profile',
+        description: 'View staff account details',
+        onTap: () => openProfile(context),
+      ),
+    ];
 
     return Scaffold(
       backgroundColor: background,
@@ -58,9 +138,12 @@ class StaffDashboard extends StatelessWidget {
 
         title: const Text(
           'CampusLab Lab Attendant',
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
           style: TextStyle(
             color: Colors.white,
             fontWeight: FontWeight.bold,
+            fontSize: 20,
           ),
         ),
 
@@ -75,7 +158,12 @@ class StaffDashboard extends StatelessWidget {
 
       body: SafeArea(
         child: SingleChildScrollView(
-          padding: const EdgeInsets.all(20),
+          padding: const EdgeInsets.fromLTRB(
+            16,
+            20,
+            16,
+            28,
+          ),
 
           child: Center(
             child: ConstrainedBox(
@@ -84,38 +172,35 @@ class StaffDashboard extends StatelessWidget {
               ),
 
               child: Column(
-                crossAxisAlignment:
-                    CrossAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.start,
 
                 children: [
                   Container(
                     width: double.infinity,
-                    padding: const EdgeInsets.all(24),
+                    padding: const EdgeInsets.all(22),
 
                     decoration: BoxDecoration(
                       color: blue,
-                      borderRadius:
-                          BorderRadius.circular(24),
+                      borderRadius: BorderRadius.circular(24),
                     ),
 
                     child: Column(
-                      crossAxisAlignment:
-                          CrossAxisAlignment.start,
+                      crossAxisAlignment: CrossAxisAlignment.start,
 
                       children: [
                         const Icon(
                           Icons.badge_outlined,
                           color: Colors.white,
-                          size: 45,
+                          size: 42,
                         ),
 
-                        const SizedBox(height: 15),
+                        const SizedBox(height: 14),
 
                         Text(
                           'Welcome, $name!',
                           style: const TextStyle(
                             color: Colors.white,
-                            fontSize: 26,
+                            fontSize: 24,
                             fontWeight: FontWeight.bold,
                           ),
                         ),
@@ -128,6 +213,7 @@ class StaffDashboard extends StatelessWidget {
                           style: TextStyle(
                             color: Colors.white70,
                             fontSize: 15,
+                            height: 1.4,
                           ),
                         ),
 
@@ -138,13 +224,14 @@ class StaffDashboard extends StatelessWidget {
                           style: TextStyle(
                             color: Color(0xFFFFC078),
                             fontWeight: FontWeight.bold,
+                            fontSize: 13,
                           ),
                         ),
                       ],
                     ),
                   ),
 
-                  const SizedBox(height: 28),
+                  const SizedBox(height: 26),
 
                   const Text(
                     'Laboratory Management',
@@ -155,140 +242,91 @@ class StaffDashboard extends StatelessWidget {
                     ),
                   ),
 
-                  const SizedBox(height: 18),
+                  const SizedBox(height: 16),
 
                   LayoutBuilder(
                     builder: (context, constraints) {
-                      return GridView.count(
-                        crossAxisCount:
-                            constraints.maxWidth >= 650
-                                ? 3
-                                : constraints.maxWidth >= 300
-                                    ? 2
-                                    : 1,
+                      final textScale =
+                          MediaQuery.textScalerOf(context)
+                                  .scale(15) /
+                              15;
 
-                        crossAxisSpacing: 14,
-                        mainAxisSpacing: 14,
-                        mainAxisExtent: 175,
+                      final minCardWidth = 145.0 *
+                          (textScale > 1.0 ? textScale : 1.0);
 
-                        shrinkWrap: true,
+                      const spacing = 14.0;
 
-                        physics:
-                            const NeverScrollableScrollPhysics(),
+                      final int columns;
 
+                      if (constraints.maxWidth >= 650 &&
+                          constraints.maxWidth >=
+                              minCardWidth * 3 + spacing * 2) {
+                        columns = 3;
+                      } else if (constraints.maxWidth >=
+                          minCardWidth * 2 + spacing) {
+                        columns = 2;
+                      } else {
+                        columns = 1;
+                      }
+
+                      return Column(
                         children: [
-                         dashboardCard(
-  icon: Icons.add_box_outlined,
-  title: 'Register Equipment',
-  description: 'Add new equipment',
-  onTap: () {
-    Navigator.push(
-      context,
-      MaterialPageRoute(
-        builder: (_) => const RegisterEquipmentScreen(),
-      ),
-    );
-  },
-),
+                          for (
+                            int start = 0;
+                            start < cards.length;
+                            start += columns
+                          ) ...[
+                            if (start > 0)
+                              const SizedBox(height: spacing),
 
-                         dashboardCard(
-  icon: Icons.inventory_2_outlined,
-  title: 'Manage Stock',
-  description: 'Update equipment quantities',
-  onTap: () {
-    Navigator.push(
-      context,
-      MaterialPageRoute(
-        builder: (_) => const ManageStockScreen(),
-      ),
-    );
-  },
-),
+                            IntrinsicHeight(
+                              child: Row(
+                                crossAxisAlignment:
+                                    CrossAxisAlignment.stretch,
 
-                         dashboardCard(
-  icon: Icons.calendar_month,
-  title: 'Availability',
-  description: 'Manage time windows',
-  onTap: () {
-    Navigator.push(
-      context,
-      MaterialPageRoute(
-        builder: (_) => const ManageAvailabilityScreen(),
-      ),
-    );
-  },
-),
+                                children: [
+                                  for (
+                                    int index = 0;
+                                    index < columns;
+                                    index++
+                                  ) ...[
+                                    if (index > 0)
+                                      const SizedBox(
+                                        width: spacing,
+                                      ),
 
-                          dashboardCard(
-                            icon: Icons.event_note_outlined,
-                            title: 'Scheduled Loans',
-                            description:
-                                'Manage upcoming reservations',
-                            onTap: () => openLoans(
-                              context,
-                              'scheduled',
+                                    Expanded(
+                                      child: start + index <
+                                              cards.length
+                                          ? cards[start + index]
+                                          : const SizedBox.shrink(),
+                                    ),
+                                  ],
+                                ],
+                              ),
                             ),
-                          ),
-
-                          dashboardCard(
-                            icon: Icons.assignment_outlined,
-                            title: 'Active Loans',
-                            description:
-                                'View collected equipment',
-                            onTap: () => openLoans(
-                              context,
-                              'active',
-                            ),
-                          ),
-
-                          dashboardCard(
-                            icon: Icons.assignment_return_outlined,
-                            title: 'Manage Returns',
-                            description:
-                                'Process equipment returns',
-                            onTap: () => openLoans(
-                              context,
-                              'returns',
-                            ),
-                          ),
-
-                         dashboardCard(
-  icon: Icons.notifications_outlined,
-  title: 'Notifications',
-  description: 'Pickup and return reminders',
-  onTap: () {
-    Navigator.push(
-      context,
-      MaterialPageRoute(
-        builder: (_) => const StaffNotificationsScreen(),
-      ),
-    );
-  },
-),
-
-                          dashboardCard(
-                            icon: Icons.person_outline,
-                            title: 'My Profile',
-                            description:
-                                'View staff account details',
-                            onTap: () => openProfile(context),
-                          ),
+                          ],
                         ],
                       );
                     },
                   ),
 
-                  const SizedBox(height: 24),
+                  const SizedBox(height: 30),
 
                   Center(
                     child: Text(
                       'CampusLab Equipment Loan System',
+                      textAlign: TextAlign.center,
+
                       style: TextStyle(
                         color: Colors.grey.shade600,
                         fontSize: 12,
+                        height: 1.4,
                       ),
                     ),
                   ),
+
+                  const SizedBox(height: 12),
                 ],
               ),
             ),
@@ -302,12 +340,15 @@ class StaffDashboard extends StatelessWidget {
     required IconData icon,
     required String title,
     required String description,
-    VoidCallback? onTap,
+    required VoidCallback onTap,
   }) {
     return Container(
+      constraints: const BoxConstraints(
+        minHeight: 160,
+      ),
+
       decoration: BoxDecoration(
         color: Colors.white,
-
         borderRadius: BorderRadius.circular(22),
 
         border: Border.all(
@@ -326,17 +367,21 @@ class StaffDashboard extends StatelessWidget {
       child: Material(
         color: Colors.transparent,
         borderRadius: BorderRadius.circular(22),
+        clipBehavior: Clip.antiAlias,
 
         child: InkWell(
           onTap: onTap,
           borderRadius: BorderRadius.circular(22),
 
           child: Padding(
-            padding: const EdgeInsets.all(12),
+            padding: const EdgeInsets.symmetric(
+              horizontal: 12,
+              vertical: 18,
+            ),
 
             child: Column(
-              mainAxisAlignment:
-                  MainAxisAlignment.center,
+              mainAxisSize: MainAxisSize.min,
+              mainAxisAlignment: MainAxisAlignment.center,
 
               children: [
                 Container(
@@ -350,11 +395,11 @@ class StaffDashboard extends StatelessWidget {
                   child: Icon(
                     icon,
                     color: orange,
-                    size: 30,
+                    size: 28,
                   ),
                 ),
 
-                const SizedBox(height: 10),
+                const SizedBox(height: 12),
 
                 Text(
                   title,
@@ -364,10 +409,11 @@ class StaffDashboard extends StatelessWidget {
                     color: blue,
                     fontSize: 15,
                     fontWeight: FontWeight.bold,
+                    height: 1.3,
                   ),
                 ),
 
-                const SizedBox(height: 6),
+                const SizedBox(height: 8),
 
                 Text(
                   description,
@@ -376,6 +422,7 @@ class StaffDashboard extends StatelessWidget {
                   style: TextStyle(
                     color: Colors.grey.shade600,
                     fontSize: 12,
+                    height: 1.4,
                   ),
                 ),
               ],
